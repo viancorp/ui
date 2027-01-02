@@ -19,6 +19,10 @@ Legend for colours and symbols.
 
 <!-- props: LegendProps -->
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Gap between items. |
+
 | Snippet | Type | Description |
 | --- | --- | --- |
 | `children` | [`Snippet`](https://svelte.dev/docs/svelte/snippet) | Content. |

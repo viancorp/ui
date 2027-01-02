@@ -75,6 +75,22 @@
 		</Stack>
 	</Example>
 
+	<Example name="ListCard, outline, highlighted, loading, a long word">
+		<Stack spacing="xs">
+			{#each [{title: 'Outline', outline: 'orange'}, {title: 'Highlighted', highlighted: true}, {title: 'Both', outline: 'red', highlighted: true}, {title: 'Loading', loading: true}] as {title, ...look} (title)}
+				<ListCard {...look} onclick={() => last = `opened ${title}`} style="--ui-card-color: teal">
+					{#snippet start()}<Text color="strong" weight="bold">12</Text>{/snippet}
+					<Text>{title}</Text>
+					{#snippet actions()}<ActionIcon label="Copy {title}" onclick={() => last = `copied ${title}`} size="lg"><PlusIcon/></ActionIcon>{/snippet}
+				</ListCard>
+			{/each}
+
+			<ListCard onclick={() => last = 'opened the long word'} outline="red">
+				<Text>Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch-Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</Text>
+			</ListCard>
+		</Stack>
+	</Example>
+
 	<Example name="SkeletonCards">
 		<Switch bind:checked={isLoading} label="Loading cards"/>
 

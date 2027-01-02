@@ -10,13 +10,15 @@
 		dense?: boolean;
 		/** Fixed column widths. */
 		columns?: TableColumn[];
+		/** Vertical alignment of the header cells. */
+		titleAlign?: 'top' | 'middle' | 'bottom';
 	}
 </script>
 
 <script lang="ts">
 	import {length, styles, takeSpacing} from '../style.js';
 
-	let {dense = false, columns, class: className, style, children, ...props}: TableProps = $props();
+	let {dense = false, columns, titleAlign = 'bottom', class: className, style, children, ...props}: TableProps = $props();
 
 	const {spacing, rest} = $derived(takeSpacing(props));
 
@@ -26,7 +28,7 @@
 	const least = $derived(columns?.some(isLeast) && `min-width:calc(${columns.filter(column => column !== 'auto').map(widthOf).join(' + ')})`);
 </script>
 
-<table {...rest} class={['table', {dense, fixed: columns}, className]} style={styles(least, spacing, style)}>
+<table {...rest} class={['table', {dense, fixed: columns}, className]} style={styles(least, `--title-align:${titleAlign}`, spacing, style)}>
 	{#if columns}
 		<colgroup>{#each columns as column, i (i)}<col style:width={isLeast(column) ? undefined : widthOf(column)}/>{/each}</colgroup>
 	{/if}
@@ -75,7 +77,7 @@
 
 	/* The cells inherit it, so an app's own `th {vertical-align: top}` counts: for titles with a field above the word. */
 	.table :global(thead) {
-		vertical-align: bottom;
+		vertical-align: var(--title-align);
 	}
 
 	.table :global(th:where(:first-child)) {

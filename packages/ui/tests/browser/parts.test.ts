@@ -187,3 +187,53 @@ test('text right on a page has the font of the components', async ({page, open})
 	const font = await style(example(page, 'Text').locator('.text').last(), 'font-family');
 	expect(await style(page.locator('body'), 'font-family')).toBe(font);
 });
+
+test('Group and Legend: the gaps between items and between rows', async ({page, open}) => {
+	await open('/');
+
+	const buttons = example(page, 'Group spacing, rowSpacing').getByRole('button');
+	const [first, second, third] = await Promise.all([0, 1, 2].map(index => box(buttons.nth(index))));
+	expect([second.x - first.x - first.width, third.y - first.y - first.height]).toEqual([8, 20]);
+
+	const legends = example(page, 'Legend, Swatch').getByRole('list');
+	for (const [index, gaps] of [['16px', '8px'], ['10px', '8px']].entries()) {
+		expect([await style(legends.nth(index), 'column-gap'), await style(legends.nth(index), 'row-gap')]).toEqual(gaps);
+	}
+});
+
+test('the titles of a Table stand at the bottom, or in the middle beside a button', async ({page, open}) => {
+	await open('/');
+
+	const table = example(page, 'Table: titles in the middle');
+	await expect(table.getByRole('columnheader', {name: 'Who'})).toHaveCSS('vertical-align', 'middle');
+	await expect(example(page, 'Table: strong, faded and chosen rows').getByRole('columnheader', {name: 'Who'})).toHaveCSS('vertical-align', 'bottom');
+});
+
+test('a ListCard: outline, ring, loading, a word longer than the card', async ({page, open}) => {
+	await open('/');
+
+	const list = example(page, 'ListCard, outline, highlighted, loading, a long word');
+	const card = (title: string) => list.locator('.card', {has: page.getByText(title, {exact: true})});
+	const last = page.getByText(/^Last: /);
+
+	await expect(card('Outline')).toHaveCSS('outline', 'rgb(255, 169, 77) solid 2px');
+	await expect(card('Highlighted')).toHaveCSS('box-shadow', 'rgb(255, 255, 255) 0px 0px 0px 3px');
+	await expect(card('Loading')).toHaveCSS('opacity', '0.5');
+	expect((await box(card('Loading'))).height).toBe((await box(card('Outline'))).height);
+
+	await card('Outline').getByRole('button', {name: 'Copy'}).press('Enter');
+	await expect(last).toHaveText('Last: copied Outline');
+
+	// Neither with the keyboard nor with the mouse
+	await expect(card('Loading').locator('.main')).toHaveAttribute('aria-busy', 'true');
+	for (const button of await card('Loading').getByRole('button').all()) {
+		await button.press('Enter');
+		const {x, y, width, height} = await box(button);
+		await page.mouse.click(x + width / 2, y + height / 2);
+	}
+	await expect(last).toHaveText('Last: copied Outline');
+
+	const long = list.locator('.card').last();
+	expect(await long.locator('.main').evaluate(main => main.scrollWidth - main.clientWidth)).toBe(0);
+	expect((await box(long)).height).toBeGreaterThan(0);
+});

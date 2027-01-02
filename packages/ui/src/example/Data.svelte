@@ -89,6 +89,13 @@
 		</Table>
 	</Example>
 
+	<Example name="Table: titles in the middle">
+		<Table titleAlign="middle">
+			<thead><tr><th>Who</th><th>Role</th><th><Button ml="auto">New</Button></th></tr></thead>
+			<tbody><tr><td>Ada</td><td>Admin</td><td></td></tr></tbody>
+		</Table>
+	</Example>
+
 	<Example name="Table: strong, faded and chosen rows">
 		<Table columns={['auto', 120, 120]}>
 			<thead><tr><th>Who</th><th>Role</th><th data-number>Hours</th></tr></thead>

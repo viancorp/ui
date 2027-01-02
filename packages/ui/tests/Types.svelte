@@ -1,7 +1,7 @@
 <!-- What TypeScript must work out for components with values of their own kind. What it must refuse is in types.ts. -->
 <script lang="ts">
 	import {
-		ActionIcon, Alert, Autocomplete, Badge, Box, Button, Card, ChipGroup, DatePicker, Dropdown, EditableText, Facts, Figure, Grid, Image, inView, Legend, Loader, Menu,
+		ActionIcon, Alert, Autocomplete, Badge, Box, Button, Card, ChipGroup, DatePicker, Dropdown, EditableText, Facts, Figure, Grid, Group, Image, inView, Legend, ListCard, Loader, Menu,
 		NativeSelect, NumberInput, OrderedList, RadioGroup, SegmentedControl, SimpleGrid, Skeleton, Swatch, Table, Text, TextInput, Title,
 	} from '../src/lib/index.js';
 
@@ -46,7 +46,10 @@
 </OrderedList>
 
 <Box maxWidth="50%" minWidth={100} width={200}/>
-<Table minWidth={700}/>
+<Table minWidth={700} titleAlign="middle"/>
+<Legend spacing="xs"/>
+<Group rowSpacing={12} spacing="xs"/>
+<ListCard highlighted loading outline="orange"/>
 <Loader mt="md" size={24}/>
 <TextInput maxWidth={300} width="100%"/>
 <Text color="strong" digits lineHeight={1.5} noWrap>1</Text>

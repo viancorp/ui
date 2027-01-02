@@ -26,6 +26,9 @@ Clickable card for lists.
 | --- | --- | --- | --- |
 | `p` | [`Length`](shared.md#size-and-length) | `'sm'` | Padding. |
 | `startOpens` | `boolean` | `false` | Makes `start` part of the button. |
+| `outline` | [`Color`](shared.md#color) | | Outline colour. |
+| `highlighted` | `boolean` | `false` | Ring around the card. |
+| `loading` | `boolean` | `false` | Dims the card and disables it, with `start` and `actions`. |
 
 | Snippet | Type | Description |
 | --- | --- | --- |

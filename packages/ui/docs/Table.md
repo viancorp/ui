@@ -33,6 +33,7 @@ Table with sticky header.
 | --- | --- | --- | --- |
 | `dense` | `boolean` | `false` | Less padding and lines between columns. |
 | `columns` | [`TableColumn`](#widths-of-columns)`[]` | | Fixed column widths. |
+| `titleAlign` | `'top'` \| `'middle'` \| `'bottom'` | `'bottom'` | Vertical alignment of the header cells. |
 
 | Snippet | Type | Description |
 | --- | --- | --- |
@@ -48,8 +49,8 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<ta
 | --- | --- |
 | `<th data-number>`, `<td data-number>` | Right-aligned, no wrapping |
 | `<tr data-opens>` | Clickable row: hover style only, add `onclick` and a button for the keyboard |
-| `<tr data-strong>`, `<td data-strong>` | Bold text |
-| `<tr data-faded>` | Dimmed row |
+| `<tr data-strong>`, `<td data-strong>` | Strong text colour |
+| `<tr data-faded>`, `<td data-faded>` | Dimmed text colour |
 | `<tr data-chosen>` | Selected row |
 | `<tr data-moved>` | Row moved last, see [RowPlace](RowPlace.md) |
 | `<tr data-fields>` | Editable row, see [Editable rows](#editable-rows) |
@@ -57,6 +58,14 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<ta
 | `<th data-stays="tick">`, `<td data-stays="tick">` | Sticky first column with a checkbox |
 | `<tfoot data-stays>` | Sticky footer |
 | `<td data-empty>` | Text of an empty table |
+
+## Colours of rows
+
+`style:background-color` on a `<tr>` or `<td>`, e.g. with a tint of the palette. The hover style is drawn over it.
+
+```svelte
+<tr style:background-color={isLate ? 'var(--ui-yellow-tint)' : undefined}>...</tr>
+```
 
 ## Widths of columns
 

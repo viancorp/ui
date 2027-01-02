@@ -22,6 +22,10 @@
 		<Group grow><Button color="gray">grow</Button><Button color="gray">grow</Button></Group>
 	</Example>
 
+	<Example name="Group spacing, rowSpacing">
+		<Group maxWidth={220} rowSpacing={20} spacing={8}>{#each ['12', '24', '36', '48'] as text (text)}<Button color="gray" width={100}>{text}</Button>{/each}</Group>
+	</Example>
+
 	<Example name="Grid">
 		<Grid>
 			<Grid.Col span={4}>{@render cell('4')}</Grid.Col>
@@ -79,6 +83,11 @@
 			<Legend.Item label="Nobody yet"><Swatch color="blue" outline/></Legend.Item>
 			<Legend.Item label="Closed"><Swatch hatched/></Legend.Item>
 			<Legend.Item label="Closed, paid"><Swatch color="green" hatched/></Legend.Item>
+		</Legend>
+
+		<Legend spacing="xs">
+			<Legend.Item label="Paid"><Swatch color="green"/></Legend.Item>
+			<Legend.Item label="Closed"><Swatch hatched/></Legend.Item>
 		</Legend>
 	</Example>
 

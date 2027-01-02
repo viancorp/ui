@@ -24,6 +24,7 @@ Horizontal layout, wraps.
 | `position` | `'left'` \| `'center'` \| `'right'` \| `'apart'` | `'left'` | Horizontal alignment. |
 | `align` | `string` | `'center'` | Vertical alignment, as `align-items`. |
 | `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Gap. |
+| `rowSpacing` | [`Length`](shared.md#size-and-length) | | Gap between rows. Default: `spacing`. |
 | `grow` | `boolean` | `false` | Equal widths, full width in total. |
 | `noWrap` | `boolean` | `false` | Disables wrapping. |
 

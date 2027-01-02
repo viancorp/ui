@@ -5,7 +5,7 @@
 <script lang="ts" module>
 	import type {Snippet} from 'svelte';
 	import type {HTMLButtonAttributes} from 'svelte/elements';
-	import type {Length, SpacingProps} from '../style.js';
+	import type {Color, Length, SpacingProps} from '../style.js';
 
 	export interface ListCardProps extends HTMLButtonAttributes, Omit<SpacingProps, 'p'> {
 		/** Padding. */
@@ -16,6 +16,12 @@
 		startOpens?: boolean;
 		/** `ActionIcon` elements at the right end. */
 		actions?: Snippet;
+		/** Outline colour. */
+		outline?: Color;
+		/** Ring around the card. */
+		highlighted?: boolean;
+		/** Dims the card and disables it, with `start` and `actions`. */
+		loading?: boolean;
 		/** Called on long press, after 0.5 s. */
 		onhold?: () => void;
 	}
@@ -23,19 +29,33 @@
 
 <script lang="ts">
 	import {hold} from '../press/hold.js';
-	import {length, styles, takeSpacing} from '../style.js';
+	import {length, styles, takeSpacing, tone} from '../style.js';
 
-	let {start, startOpens = false, p = start ? '3px 10px' : 'sm', actions, onhold, class: className, style, children, ...props}: ListCardProps = $props();
+	let {
+		start, startOpens = false, p = start ? '3px 10px' : 'sm', actions, outline, highlighted = false, loading = false,
+		onhold, class: className, style, children, ...props
+	}: ListCardProps = $props();
 
 	const {spacing, rest} = $derived(takeSpacing(props));
+
+	/** Before the buttons in it, also when a key presses them */
+	function stop(event: MouseEvent) {
+		event.preventDefault();
+		event.stopPropagation();
+	}
 </script>
 
-<div class={['card', {isLow: start, startOpens}, className]} style={styles(`--padding:${length(p)}`, spacing, style)}>
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div
+	class={['card', {isLow: start, startOpens, highlighted, loading}, className]}
+	onclickcapture={loading ? stop : undefined}
+	style={styles(`--padding:${length(p)}`, outline && `outline:2px solid ${tone(outline, 'line')}`, spacing, style)}
+>
 	{#if start}
 		<div class="start" {@attach onhold && hold(onhold)}>{@render start()}</div>
 	{/if}
 
-	<button type="button" {...rest} class={['main', {hasActions: actions}]} data-press="around" {@attach onhold && hold(onhold)}>
+	<button type="button" {...rest} aria-busy={loading || undefined} class={['main', {hasActions: actions}]} data-press="around" {@attach onhold && hold(onhold)}>
 		{@render children?.()}
 	</button>
 
@@ -52,6 +72,34 @@
 		border-radius: var(--ui-radius-sm);
 		background-color: var(--ui-surface);
 		color: var(--ui-text);
+		outline-offset: -2px;
+	}
+
+	.highlighted {
+		box-shadow: 0 0 0 3px var(--ui-text-strong);
+	}
+
+	/* Press has a shadow of its own. */
+	.highlighted:global([data-pressed='in']) {
+		box-shadow: inset 0 0 0 999px var(--ui-press), 0 0 0 3px var(--ui-text-strong);
+	}
+
+	/* Nothing in the first 0.2 s */
+	.loading {
+		pointer-events: none;
+		animation: dim .2s .2s both;
+	}
+
+	@keyframes dim {
+		to {
+			opacity: .5;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.loading {
+			animation-duration: 0s;
+		}
 	}
 
 	.isLow {
@@ -125,6 +173,7 @@
 		color: inherit;
 		cursor: pointer;
 		font: inherit;
+		overflow-wrap: break-word;
 		text-align: left;
 		touch-action: manipulation;
 		-webkit-touch-callout: none;

@@ -8,6 +8,8 @@
 		align?: string;
 		/** Gap. */
 		spacing?: Length;
+		/** Gap between rows. Default: `spacing`. */
+		rowSpacing?: Length;
 		/** Equal widths, full width in total. */
 		grow?: boolean;
 		/** Disables wrapping. */
@@ -19,7 +21,7 @@
 	import {length, styles, takeSpacing} from '../style.js';
 
 	let {
-		position = 'left', align = 'center', spacing = 'md', grow = false, noWrap = false,
+		position = 'left', align = 'center', spacing = 'md', rowSpacing, grow = false, noWrap = false,
 		class: className, style, children, ...props
 	}: GroupProps = $props();
 
@@ -29,7 +31,7 @@
 <div
 	{...box.rest}
 	class={['group', position, {grow, noWrap}, className]}
-	style={styles(`align-items:${align}`, `gap:${length(spacing)}`, box.spacing, style)}
+	style={styles(`align-items:${align}`, `gap:${length(spacing)}`, rowSpacing !== undefined && `row-gap:${length(rowSpacing)}`, box.spacing, style)}
 >
 	{@render children?.()}
 </div>
