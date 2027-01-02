@@ -42,7 +42,7 @@
 {/snippet}
 
 <!-- No line breaks at a word joiner: the sign stays with the word. -->
-{#snippet place()}<span class="place" aria-hidden="true">&#8288;{@render sign()}</span>{/snippet}
+{#snippet place()}<span class="place" aria-hidden="true">&NoBreak;{@render sign()}</span>{/snippet}
 
 {#snippet button()}
 	<button type="button" aria-label={label} class={['sort', {fills: !end}]} onclick={sort}>
