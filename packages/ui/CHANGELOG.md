@@ -2,6 +2,10 @@
 
 Breaking changes are released as major versions, before 1.0.0 as minor versions.
 
+## 1.2.0
+
+- `Table.Title` and `RowSort`: rows sorted by a click on a column title.
+
 ## 1.1.0
 
 - `ListCard`: `outline`, `highlighted`, `loading`. Words longer than the card are broken.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import {
 		Accordion, ActionIcon, Badge, Button, Card, Checkbox, Code, DatePicker, EditableText, Facts, Figure, Group, Image, List, NativeSelect, NumberInput, OrderedList, PageSelector, RowOrder, RowPlace,
-		RowText, Scrollable, SkeletonRows, Stack, Switch, Table, Text, TextInput, Timeline, Title,
+		RowSort, RowText, Scrollable, SkeletonRows, Stack, Switch, Table, Text, TextInput, Timeline, Title,
 	} from '../lib/index.js';
 	import Example from './Example.svelte';
 	import PlusIcon from './PlusIcon.svelte';
@@ -44,6 +44,21 @@
 		await new Promise(resolve => setTimeout(resolve, 300));
 		if (model !== 'Tero') bike.model = model;
 	}
+
+	let counts = $state<{code: string, size: string, count: number | null}[]>([
+		{code: 'A10', size: 'M', count: 4}, {code: 'A2', size: 'S', count: null}, {code: 'B1', size: 'L', count: 0}, {code: 'A1', size: 'M', count: 12},
+	]);
+	let countedSize = $state('');
+
+	const countSort = new RowSort({
+		getRows: () => counts.filter(({size}) => !countedSize || size === countedSize),
+		getKey: ({code}) => code,
+		columns: {
+			code: ({code}) => code,
+			size: ({size}) => ['S', 'M', 'L'].indexOf(size),
+			count: {by: ({count}) => count, empty: 'least'},
+		},
+	});
 
 	const songOrder = new RowOrder({getKeys: () => songs, onmove: moveSong});
 </script>
@@ -93,6 +108,26 @@
 		<Table titleAlign="middle">
 			<thead><tr><th>Who</th><th>Role</th><th><Button ml="auto">New</Button></th></tr></thead>
 			<tbody><tr><td>Ada</td><td>Admin</td><td></td></tr></tbody>
+		</Table>
+	</Example>
+
+	<Example name="Table: sorted by its titles">
+		<Table columns={['auto', 200, 160, 120]}>
+			<thead>
+				<tr>
+					<Table.Title bind:value={countSort.value} column="code">Code</Table.Title>
+					<Table.Title bind:value={countSort.value} column="size" label="Size">
+						{#snippet end()}<NativeSelect aria-label="Size shown" bind:value={countedSize} items={[{value: '', label: 'All sizes'}, 'S', 'M', 'L']}/>{/snippet}
+					</Table.Title>
+					<Table.Title bind:value={countSort.value} column="count" data-number>Counted</Table.Title>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{#each countSort.rows as row (row.code)}
+					<tr><td>{row.code}</td><td>{row.size}</td><td data-number>{row.count ?? '–'}</td><td><Button compact ml="auto" onclick={() => row.count = (row.count ?? 0) + 1} variant="subtle">Count</Button></td></tr>
+				{/each}
+			</tbody>
 		</Table>
 	</Example>
 

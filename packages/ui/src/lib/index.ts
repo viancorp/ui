@@ -19,10 +19,14 @@ export {default as OrderedList, type OrderedListProps} from './data/OrderedList.
 export {default as PageSelector, type PageSelectorProps} from './data/PageSelector.svelte';
 export {RowOrder} from './data/row-order.svelte.js';
 export {default as RowPlace, type RowPlaceProps} from './data/RowPlace.svelte';
+export {RowSort} from './data/row-sort.svelte.js';
 export {default as Scrollable, type ScrollableProps} from './data/Scrollable.svelte';
 export {default as SkeletonCards, type SkeletonCardsProps} from './data/SkeletonCards.svelte';
 export {default as SkeletonRows, type SkeletonColumn, type SkeletonRowsProps} from './data/SkeletonRows.svelte';
-export {default as Table, type TableColumn, type TableProps} from './data/Table.svelte';
+export {Table} from './data/table.js';
+export type {TableColumn, TableProps} from './data/TableRoot.svelte';
+export type {TableTitleProps} from './data/TableTitle.svelte';
+export type {SortColumn, SortValue, TableSort} from './data/sort.js';
 export {Timeline} from './data/timeline.js';
 export type {TimelineItemProps} from './data/TimelineItem.svelte';
 export type {TimelineProps} from './data/TimelineRoot.svelte';

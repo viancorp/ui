@@ -22,7 +22,7 @@
 
 <script lang="ts">
 	import ActionIcon from '../buttons/ActionIcon.svelte';
-	import Table from '../data/Table.svelte';
+	import Table from '../data/TableRoot.svelte';
 	import Icon from '../icons/Icon.svelte';
 	import {styles, takeSpacing} from '../style.js';
 	import Title from '../text/Title.svelte';

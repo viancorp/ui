@@ -45,6 +45,8 @@ const SHARED_TYPES: Record<string, string> = {
 	Choice: 'shared.md#choice',
 	TableColumn: 'Table.md#widths-of-columns',
 	RowOrder: 'RowPlace.md#roworder',
+	TableSort: 'Table.md#tablesort',
+	SortColumn: 'Table.md#sortcolumn',
 	Snippet: 'https://svelte.dev/docs/svelte/snippet',
 };
 
@@ -58,6 +60,7 @@ const PLAIN_TYPES: Record<string, string> = {
 	'HTMLImgAttributes[\'onclick\']': '(event: MouseEvent) => void',
 	'Item[\'value\']': 'string',
 	'readonly Key[]': '(string | number)[]',
+	'=> Key': '=> string | number',
 	'readonly (readonly string[])[]': 'string[][]',
 	'MouseEvent & {currentTarget: HTMLButtonElement}': 'MouseEvent',
 };

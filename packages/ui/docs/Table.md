@@ -43,6 +43,105 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<ta
 
 <!-- end -->
 
+## Table.Title
+
+Column title that sorts on click: ascending, descending, off.
+
+<!-- props: TableTitleProps -->
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `column` | `string` | **required** | Name of the column. |
+| `value` | [`TableSort`](#tablesort) | | Sorted column and direction, shared by all titles of the table. `undefined`: not sorted. Bindable. |
+| `label` | `string` | | Accessible name of a title without text. |
+
+| Snippet | Type | Description |
+| --- | --- | --- |
+| `end` | [`Snippet`](https://svelte.dev/docs/svelte/snippet) | Content beside the button, e.g. a filter. |
+| `children` | [`Snippet`](https://svelte.dev/docs/svelte/snippet) | Content. |
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onchange` | `(value: TableSort \| undefined) => void` | Called with the new value. |
+
+Also: attributes of `<th>`.
+
+<!-- end -->
+
+### TableSort
+
+<!-- type: TableSort -->
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `column` | `string` | **required** | Name of the column. |
+| `direction` | `'ascending'` \| `'descending'` | **required** | Direction. |
+
+<!-- end -->
+
+## Sorting
+
+`RowSort` sorts rows that are completely loaded. Create it during component initialisation.
+
+```svelte
+<script lang="ts">
+	import {RowSort, Table} from '@viancorp/ui';
+
+	let albums = $state([{id: 1, title: 'Blue Train', sold: 28}, {id: 2, title: 'Time Out', sold: null}]);
+
+	const sort = new RowSort({
+		getRows: () => albums,
+		getKey: ({id}) => id,
+		columns: {title: ({title}) => title, sold: {by: ({sold}) => sold, empty: 'least'}},
+	});
+</script>
+
+<Table>
+	<thead>
+		<tr>
+			<Table.Title bind:value={sort.value} column="title">Album</Table.Title>
+			<Table.Title bind:value={sort.value} column="sold" data-number>Sold</Table.Title>
+		</tr>
+	</thead>
+	<tbody>
+		{#each sort.rows as {id, title, sold} (id)}
+			<tr><td>{title}</td><td data-number>{sold}</td></tr>
+		{/each}
+	</tbody>
+</Table>
+```
+
+- Changed values do not move rows until the next click on a title. New rows are inserted in order.
+- Rows with equal values keep the order of `getRows`.
+- Sorted by a server: use `Table.Title` with `value` and `onchange`, without `RowSort`.
+
+### RowSortOptions
+
+<!-- type: RowSortOptions -->
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `getRows` | `() => Row[]` | **required** | All rows, in the order of the page. |
+| `getKey` | `(row: Row) => string \| number` | **required** | Key of a row. |
+| `columns` | `Record<string, SortColumn<Row>>` | **required** | For each column a function that returns the value of a row, or `{by, empty}`. |
+
+<!-- end -->
+
+### SortColumn
+
+A function that returns the value of a row, or:
+
+<!-- type: SortRule -->
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `by` | `(row: Row) => SortValue` | **required** | Value of a row. |
+| `empty` | `'last'` \| `'least'` | | `last` (default): at the end in both directions. `least`: less than any other value. |
+
+<!-- end -->
+
+Values: `string`, `number`, `boolean`, `Date`. Empty: `null`, `undefined`, `''`, `NaN`. Numbers in text are compared as numbers.
+
 ## Attributes
 
 | Attribute | Description |

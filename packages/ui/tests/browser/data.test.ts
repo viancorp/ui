@@ -529,3 +529,52 @@ test('a column of a Grid has a fixed width, and the other takes the rest', async
 	expect(await width(1)).toBe(120);
 	expect(await width(0)).toBeCloseTo(place - 120 - 16, 0);
 });
+
+test('a click on a title sorts the rows, and nothing moves while they change', async ({page, open}) => {
+	await open('/');
+	const table = page.getByRole('group', {name: 'Table: sorted by its titles'});
+	const codes = () => table.locator('tbody tr td:first-child').allTextContents();
+	const title = table.getByRole('columnheader', {name: 'Counted'});
+	const button = title.getByRole('button');
+	const widths = () => table.locator('th').evaluateAll(all => all.map(one => one.getBoundingClientRect().width));
+	const before = [await widths(), (await title.boundingBox())!.height];
+	expect(await codes()).toEqual(['A10', 'A2', 'B1', 'A1']);
+
+	// Anywhere in the cell
+	await title.click({position: {x: 4, y: 4}});
+	await expect(title).toHaveAttribute('aria-sort', 'ascending');
+	expect(await codes()).toEqual(['A2', 'B1', 'A10', 'A1']);
+	expect([await widths(), (await title.boundingBox())!.height]).toEqual(before);
+
+	await table.getByRole('row', {name: 'B1'}).getByRole('button').click({clickCount: 6});
+	await expect(table.getByRole('row', {name: 'B1'})).toContainText('6');
+	expect(await codes()).toEqual(['A2', 'B1', 'A10', 'A1']);
+
+	await button.press('Enter');
+	await expect(title).toHaveAttribute('aria-sort', 'descending');
+	expect(await codes()).toEqual(['A1', 'B1', 'A10', 'A2']);
+	await button.press('Enter');
+	await expect(title).not.toHaveAttribute('aria-sort');
+	expect(await codes()).toEqual(['A10', 'A2', 'B1', 'A1']);
+
+	await table.getByRole('button', {name: 'Code'}).click();
+	expect(await codes()).toEqual(['A1', 'A2', 'A10', 'B1']);
+	// Beside a filter: small first
+	await table.getByRole('button', {name: 'Size'}).click();
+	expect(await codes()).toEqual(['A2', 'A10', 'A1', 'B1']);
+	await table.getByLabel('Size shown').selectOption('M');
+	expect(await codes()).toEqual(['A10', 'A1']);
+});
+
+test('the title of a column of numbers ends where they end', async ({page, open}) => {
+	await open('/');
+	const table = page.getByRole('group', {name: 'Table: sorted by its titles'});
+	const right = (selector: string) => table.locator(selector).evaluate(element => {
+		const range = document.createRange();
+		range.selectNodeContents(element);
+
+		return Math.round(range.getBoundingClientRect().right);
+	});
+
+	expect(await right('.words:text("Counted")')).toBe(await right('tbody tr:first-child td:nth-child(3)'));
+});
