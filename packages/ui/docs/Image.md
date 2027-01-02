@@ -1,6 +1,6 @@
 # Image
 
-Image with fixed aspect ratio.
+Image with optional aspect ratio.
 
 ## Example
 

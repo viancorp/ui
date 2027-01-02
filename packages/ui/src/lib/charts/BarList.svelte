@@ -4,7 +4,7 @@
 	import type {Color, SpacingProps} from '../style.js';
 
 	export interface BarListItem {
-		/** Name. Must be unique. */
+		/** Name. */
 		label: string;
 		/** Value. `null`: no value. */
 		value: number | null;

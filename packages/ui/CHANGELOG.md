@@ -2,6 +2,17 @@
 
 Breaking changes are released as major versions, before 1.0.0 as minor versions.
 
+## 1.1.0
+
+- `ListCard`: `outline`, `highlighted`, `loading`. Words longer than the card are broken.
+- `Group`: `rowSpacing`.
+- `Legend`: `spacing`.
+- `Table`: `titleAlign`.
+- Fix `Tooltip`: with `allowPointerEvents` it stays open while the mouse moves to it.
+- Fix `width`, `minWidth` and `maxWidth`: they include the padding in all components.
+- Fix the peer dependency: Svelte 5.56 or later. Older versions could not compile the package.
+- Correct the docs.
+
 ## 1.0.2
 
 - Fix held Enter: it answers a prompt once, and does not press the button that gets the focus back. The same for menus, and for Escape in stacked windows.

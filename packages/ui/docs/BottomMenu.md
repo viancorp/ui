@@ -21,6 +21,12 @@ Navigation bar for phones.
 		</BottomMenu>
 	{/snippet}
 </AppFrame>
+
+<style>
+	:global(:root) {
+		--ui-bottom-bar: 59px;
+	}
+</style>
 ```
 
 ## Props
@@ -58,7 +64,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<na
 
 ## Notes
 
-- Height: `--ui-bottom-bar`.
+- Set `--ui-bottom-bar` to the height. Default: 0.
 
 ---
 

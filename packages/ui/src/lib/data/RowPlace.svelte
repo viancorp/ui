@@ -49,6 +49,7 @@
 
 <style>
 	.place {
+		box-sizing: border-box;
 		flex: none;
 		display: flex;
 		align-items: center;

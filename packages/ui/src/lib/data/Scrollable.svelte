@@ -28,7 +28,7 @@
 	interface Yielding {
 		height: 'auto';
 		fills?: false;
-		/** Minimum height in pixels. Only with `height="auto"` in a `Stack fits`. */
+		/** Minimum height in pixels, at most 40vh. Only with `height="auto"` in a `Stack fits`. */
 		atLeast?: number;
 	}
 
@@ -81,6 +81,7 @@
 
 <style>
 	.scrollable {
+		box-sizing: border-box;
 		--edge-top: 0px;
 		--edge-side: 0px;
 		--edge-end: var(--ui-space-xs);
@@ -113,7 +114,6 @@
 	}
 
 	.fills {
-		box-sizing: border-box;
 		flex: 1 1 var(--fill);
 		min-height: var(--fill-least);
 		overscroll-behavior: contain;

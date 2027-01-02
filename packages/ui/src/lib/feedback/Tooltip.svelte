@@ -66,7 +66,7 @@
 			{id}
 			class={['tooltip', {allowPointerEvents}]}
 			role="tooltip"
-			style={color && `background-color:${tone(color, 'fill')};color:${tone(color, 'on')}`}
+			style={styles(`--gutter:${gutter}px`, color && `background-color:${tone(color, 'fill')};color:${tone(color, 'on')}`)}
 			{@attach follow({side: position, gutter})}
 		>
 			{#if typeof label === 'function'}
@@ -80,6 +80,7 @@
 
 <style>
 	.anchor {
+		box-sizing: border-box;
 		display: inline-block;
 	}
 
@@ -110,5 +111,13 @@
 
 	.allowPointerEvents {
 		pointer-events: auto;
+	}
+
+	/* The mouse gets to it over the gap. */
+	.allowPointerEvents::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: calc(-1px - var(--gutter));
 	}
 </style>

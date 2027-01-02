@@ -8,7 +8,7 @@ Svelte 5 component library.
 npm install @viancorp/ui
 ```
 
-Requires Svelte 5.29 or later.
+Requires Svelte 5.56 or later.
 
 ## Setup
 
@@ -60,7 +60,7 @@ Import the theme and add `Modals`, `Notifications` and `Press` to the root layou
 | [BottomMenu](docs/BottomMenu.md) | Navigation bar for phones. |
 | [Box](docs/Box.md) | `<div>` with spacing and width props. |
 | [Card](docs/Card.md) | Container with background, title and sections. |
-| [Center](docs/Center.md) | Centres its content horizontally. |
+| [Center](docs/Center.md) | Centres its content horizontally and vertically. |
 | [Container](docs/Container.md) | Centred container with a maximum width. |
 | [Divider](docs/Divider.md) | Horizontal line. |
 | [Grid](docs/Grid.md) | Grid with columns of different widths. |
@@ -116,7 +116,7 @@ Import the theme and add `Modals`, `Notifications` and `Press` to the root layou
 | [EditableText](docs/EditableText.md) | Text that opens a prompt on click. |
 | [Facts](docs/Facts.md) | List of labels and values. |
 | [Figure](docs/Figure.md) | Large number with label. |
-| [Image](docs/Image.md) | Image with fixed aspect ratio. |
+| [Image](docs/Image.md) | Image with optional aspect ratio. |
 | [List](docs/List.md) | List with dividers. |
 | [OrderedList](docs/OrderedList.md) | List that the user can reorder. |
 | [PageSelector](docs/PageSelector.md) | Pagination. |

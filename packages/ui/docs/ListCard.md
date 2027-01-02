@@ -24,7 +24,7 @@ Clickable card for lists.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `p` | [`Length`](shared.md#size-and-length) | `'sm'` | Padding. |
+| `p` | [`Length`](shared.md#size-and-length) | `'sm'` | Padding. With `start`: `3px 10px`. |
 | `startOpens` | `boolean` | `false` | Makes `start` part of the button. |
 | `outline` | [`Color`](shared.md#color) | | Outline colour. |
 | `highlighted` | `boolean` | `false` | Ring around the card. |

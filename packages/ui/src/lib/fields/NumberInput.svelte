@@ -15,7 +15,7 @@
 		nullable?: Nullable;
 		/** Step size. */
 		step?: number;
-		/** `arrows` in the field, `sides`: one button on each side, `large`: large number between two buttons. */
+		/** `arrows` in the field, `sides`: one button on each side, `large`: large number between two buttons. On phones, `arrows` is `sides`. */
 		buttons?: 'arrows' | 'sides' | 'large' | 'none';
 		/** Display format while not focused. */
 		format?: (value: number) => string;

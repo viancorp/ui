@@ -27,6 +27,12 @@ Navigation menu for desktop.
 
 	<Text>The page</Text>
 </AppFrame>
+
+<style>
+	:global(:root) {
+		--ui-side-bar: 230px;
+	}
+</style>
 ```
 
 ## Props
@@ -55,7 +61,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<di
 
 ## Notes
 
-- Width: `--ui-side-bar`.
+- Set `--ui-side-bar` to the width. Default: 0.
 
 ---
 

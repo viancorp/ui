@@ -21,7 +21,7 @@
 		values: readonly (number | null)[];
 		/** `column` (default), `area` behind the columns, or `line`. */
 		kind?: 'column' | 'area' | 'line';
-		/** Colour. Default: `--ui-chart-...` variables. */
+		/** Colour. Default: `--ui-chart-1` and `--ui-chart-2`, areas `--ui-chart-before`. Required from the third column or line series. */
 		color?: Color;
 	}
 
@@ -30,11 +30,11 @@
 		label: string;
 		/** Points, from left to right. */
 		points: readonly ColumnChartPoint[];
-		/** Data series, stacked from the bottom. */
+		/** Data series. Columns are stacked from the bottom. */
 		series: readonly ColumnChartSeries[];
 		/** Number format. */
 		format?: (value: number) => string;
-		/** Total height in pixels. */
+		/** Height in pixels, without the legend. */
 		height?: number;
 		/** Index of the highlighted point. */
 		selected?: number;
@@ -280,6 +280,7 @@
 
 <style>
 	.chart {
+		box-sizing: border-box;
 		font-family: var(--ui-font);
 		font-size: var(--ui-font-size-xs);
 		line-height: 1.15;

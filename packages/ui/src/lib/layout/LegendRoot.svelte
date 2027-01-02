@@ -4,7 +4,7 @@
 	import type {Length, SpacingProps} from '../style.js';
 
 	export interface LegendProps extends HTMLAttributes<HTMLUListElement>, SpacingProps {
-		/** Gap between items. */
+		/** Horizontal gap between items. */
 		spacing?: Length;
 	}
 </script>

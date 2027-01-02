@@ -62,8 +62,8 @@ If cancelled, `prompt`, `select` and `onClose` return `undefined`, `confirm` ret
 | Property | Type | Description |
 | --- | --- | --- |
 | `title` | `string` | Accessible name. Not visible. |
-| `size` | [`Size`](shared.md#size-and-length) \| `'full'` \| `'auto'` \| `number` | Width: size or pixels. `auto`: width of the content. `full`: full screen. |
-| `centered` | `boolean` | Vertically centred. |
+| `size` | [`Size`](shared.md#size-and-length) \| `'full'` \| `'auto'` \| `number` | Width: size or pixels. `auto`: width of the content. `full`: full screen. Ignored on phones except `full`. |
+| `centered` | `boolean` | Vertically centred. Not on phones. |
 | `withCloseButton` | `boolean` \| `'above'` | Close button. `above`: in its own row. |
 
 <!-- end -->
@@ -106,7 +106,7 @@ If cancelled, `prompt`, `select` and `onClose` return `undefined`, `confirm` ret
 | `initialValue` | `string` \| `number` \| `null` | Initial value. |
 | `isCode` | `boolean` | Accepts barcode scanner input. See `onScan`. |
 | `message` | `string` | Text below the title. |
-| `label` | `string` | Label of the field. |
+| `label` | `string` | Label of the field. Accessible name on phones. |
 | `confirmText` | `string` | Text of the confirm button. |
 | `cancelText` | `string` | Text of the cancel button. |
 | `min` | `number` | Minimum. |
@@ -123,7 +123,7 @@ If cancelled, `prompt`, `select` and `onClose` return `undefined`, `confirm` ret
 | --- | --- | --- |
 | `initialValue` | `Value` \| `null` | Initial value. Default: the first item. |
 | `message` | `string` | Text below the title. |
-| `label` | `string` | Label of the field. |
+| `label` | `string` | Label of the field. Accessible name on phones. |
 | `confirmText` | `string` | Text of the confirm button. |
 | `cancelText` | `string` | Text of the cancel button. |
 

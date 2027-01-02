@@ -4,7 +4,7 @@ import {writable} from 'svelte/store';
 export interface NotificationAction {
 	/** Button text. */
 	label: string;
-	/** Called on click. Closes the notification. */
+	/** Called on click. Closes a notification of `notifications`. */
 	onclick: () => void;
 }
 

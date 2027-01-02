@@ -29,6 +29,7 @@
 
 <style>
 	.grid {
+		box-sizing: border-box;
 		display: flex;
 		flex-wrap: wrap;
 		margin: calc(var(--spacing) / -2);

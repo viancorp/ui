@@ -23,7 +23,7 @@ Number input with step buttons.
 | `value` | `number` \| `null` | | Number. Bindable. |
 | `nullable` | `boolean` | | Allows an empty field, returned as `null`. Without it an emptied field is invalid. |
 | `step` | `number` | `1` | Step size. |
-| `buttons` | `'arrows'` \| `'sides'` \| `'large'` \| `'none'` | `'arrows'` | `arrows` in the field, `sides`: one button on each side, `large`: large number between two buttons. |
+| `buttons` | `'arrows'` \| `'sides'` \| `'large'` \| `'none'` | `'arrows'` | `arrows` in the field, `sides`: one button on each side, `large`: large number between two buttons. On phones, `arrows` is `sides`. |
 | `format` | `(value: number) => string` | | Display format while not focused. |
 | `locale` | `string` | page language | Language of the number format. |
 | `label` | `string` | | Label. |

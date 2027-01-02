@@ -39,6 +39,7 @@
 
 <style>
 	.choices {
+		box-sizing: border-box;
 		color: var(--ui-text);
 		font-family: var(--ui-font);
 		font-size: 16px;

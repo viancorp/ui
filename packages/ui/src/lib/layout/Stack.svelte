@@ -2,11 +2,11 @@
 	import type {BoxProps, Length} from '../style.js';
 
 	export interface StackProps extends BoxProps {
-		/** Gap. */
+		/** Gap. With `fits`: `--ui-gap`. */
 		spacing?: Length;
 		/** Horizontal alignment, as `align-items`. */
 		align?: string;
-		/** Vertical alignment, as `justify-content`. */
+		/** Vertical alignment, as `justify-content`. With `fits`: `flex-start`. */
 		justify?: string;
 		/** Takes the height of the page or window. */
 		fits?: boolean;

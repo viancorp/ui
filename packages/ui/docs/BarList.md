@@ -44,7 +44,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<ta
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `string` | **required** | Name. Must be unique. |
+| `label` | `string` | **required** | Name. |
 | `value` | `number` \| `null` | **required** | Value. `null`: no value. |
 | `before` | `number` \| `null` | | Comparison value, shown as a thin bar below. |
 | `color` | [`Color`](shared.md#color) | | Colour of a square beside the name. |

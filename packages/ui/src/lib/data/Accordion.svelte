@@ -10,7 +10,7 @@
 	export interface AccordionProps extends HTMLDetailsAttributes, SpacingProps {
 		/** Header. Always visible. */
 		control: Snippet;
-		/** `filled`: background while open. `default`: border below. */
+		/** `filled`: background while open, on phones always. `default`: border below. */
 		variant?: 'default' | 'filled';
 		/** Open state. */
 		open?: HTMLDetailsAttributes['open'];
@@ -39,6 +39,7 @@
 
 <style>
 	.accordion {
+		box-sizing: border-box;
 		color: var(--ui-text);
 		font-family: var(--ui-font);
 	}

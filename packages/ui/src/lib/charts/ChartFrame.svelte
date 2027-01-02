@@ -86,6 +86,7 @@
 
 <style>
 	.frame {
+		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;

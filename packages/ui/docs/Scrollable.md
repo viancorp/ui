@@ -25,7 +25,7 @@ Scroll container.
 | `toEdge` | `boolean` | `false` | Extends to the edges of the page or window. |
 | `fills` | `boolean` | `false` | Takes the remaining height of the page, full-screen window or `Stack fits`. |
 | `height` | [`Length`](shared.md#size-and-length) \| `'auto'` | | Height. `auto`: height of the content. |
-| `atLeast` | `number` | | Minimum height in pixels. Only with `height="auto"` in a `Stack fits`. |
+| `atLeast` | `number` | | Minimum height in pixels, at most 40vh. Only with `height="auto"` in a `Stack fits`. |
 
 | Snippet | Type | Description |
 | --- | --- | --- |

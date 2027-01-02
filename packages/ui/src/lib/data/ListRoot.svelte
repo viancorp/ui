@@ -34,6 +34,7 @@
 
 <style>
 	.list {
+		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
 		margin: 0;

@@ -237,3 +237,25 @@ test('a ListCard: outline, ring, loading, a word longer than the card', async ({
 	expect(await long.locator('.main').evaluate(main => main.scrollWidth - main.clientWidth)).toBe(0);
 	expect((await box(long)).height).toBeGreaterThan(0);
 });
+
+test('the mouse gets to a Tooltip that can be clicked', async ({page, open}) => {
+	await open('/');
+	const button = page.getByRole('button', {name: 'With a link'});
+	await button.hover();
+
+	const link = page.getByRole('tooltip').getByRole('link', {name: 'All by Ada'});
+	await expect(link).toBeVisible();
+	const [from, to] = [await box(button), await box(link)];
+	const y = from.y + from.height / 2;
+	await page.mouse.move(from.x + from.width - 2, y);
+	await page.mouse.move(to.x + to.width / 2, y, {steps: 30});
+	await expect(link).toBeVisible();
+
+	await page.mouse.move(0, 0);
+	await expect(link).toHaveCount(0);
+});
+
+test('a width counts the padding', async ({page, open}) => {
+	await open('/');
+	expect((await box(example(page, 'width, minWidth, maxWidth: of any box').getByRole('list'))).width).toBe(200);
+});

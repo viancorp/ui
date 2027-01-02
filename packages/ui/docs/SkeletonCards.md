@@ -11,11 +11,11 @@ Placeholder for a list of `ListCard`.
 	let albums = $state<string[]>();
 </script>
 
-{#each albums as title (title)}
-	<ListCard>{title}</ListCard>
+{#if albums}
+	{#each albums as title (title)}<ListCard>{title}</ListCard>{/each}
 {:else}
 	<SkeletonCards actions={1} cards={4}/>
-{/each}
+{/if}
 ```
 
 ## Props

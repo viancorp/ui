@@ -56,11 +56,11 @@ Option of a field: a value, or an object.
 
 ## Attributes
 
-Other attributes, `class` and `style` are set on the element of the component. In fields, `class` and `style` are set on the border or label, other attributes on the `<input>`, `<select>` or `<button>`.
+Other attributes, `class` and `style` are set on the element of the component. In fields, `class` and `style` are set on the border or label, other attributes on the `<input>`, `<select>` or `<button>`. `RadioGroup`, `ChipGroup` and `SegmentedControl` set all of them on the outer `<div>`. `ListCard` sets `class` and `style` on the card, other attributes on the `<button>`.
 
 ## Events
 
-`onchange` receives the new value, not the event. Other events are native.
+`onchange` receives the new value, not the event.
 
 To reject a change, bind to a getter and a setter:
 
@@ -74,7 +74,7 @@ Icons of `1em`, e.g. from Iconify, are scaled to the size of the `Button` or `Ac
 
 ## Types
 
-Each component exports its props type, e.g. `ButtonProps`.
+Components export their props type, e.g. `ButtonProps`. `Center`, `CenterTitle` and `Card.Section` take `BoxProps`.
 
 ---
 

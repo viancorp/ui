@@ -32,7 +32,7 @@ Month view with custom content per day.
 | --- | --- | --- | --- |
 | `month` | `Date` | **required** | Any day of the month. Bindable. |
 | `getState` | `(date: Date) => MonthDayState \| undefined` | | State of a day. |
-| `adds` | `boolean` | `false` | Shows a plus icon on hover. |
+| `adds` | `boolean` | `false` | Plus icon on hover. Requires `onselect`. Not on phones. |
 | `loading` | `boolean` | `false` | Shows placeholders instead of items. |
 | `lines` | `number` | `2` | Number of items that fit in a day. |
 | `fills` | `boolean` | `false` | Takes the remaining height of the page, full-screen window or `Stack fits`. |

@@ -1,6 +1,6 @@
 # Center
 
-Centres its content horizontally.
+Centres its content horizontally and vertically.
 
 ## Example
 

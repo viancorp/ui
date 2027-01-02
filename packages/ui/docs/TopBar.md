@@ -38,6 +38,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<di
 ## Notes
 
 - First element of the page, window or `Scrollable`.
+- Not sticky if higher than a quarter of the screen.
 
 ---
 

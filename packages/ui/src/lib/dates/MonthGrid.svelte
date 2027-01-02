@@ -21,7 +21,7 @@
 		getState?: (date: Date) => MonthDayState | undefined;
 		/** Called with the clicked day and its element. */
 		onselect?: (date: Date, element: HTMLElement) => void;
-		/** Shows a plus icon on hover. */
+		/** Plus icon on hover. Requires `onselect`. Not on phones. */
 		adds?: boolean;
 		/** Shows placeholders instead of items. */
 		loading?: boolean;

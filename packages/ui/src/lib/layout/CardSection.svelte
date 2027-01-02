@@ -13,6 +13,7 @@
 
 <style>
 	.section {
+		box-sizing: border-box;
 		margin: 0 calc(-1 * var(--padding));
 	}
 

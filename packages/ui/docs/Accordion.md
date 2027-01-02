@@ -22,7 +22,7 @@ Collapsible section.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'default'` \| `'filled'` | `'default'` | `filled`: background while open. `default`: border below. |
+| `variant` | `'default'` \| `'filled'` | `'default'` | `filled`: background while open, on phones always. `default`: border below. |
 | `open` | `boolean` | | Open state. Bindable. |
 
 | Snippet | Type | Default | Description |

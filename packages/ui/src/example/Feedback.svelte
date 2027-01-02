@@ -72,6 +72,7 @@
 			<Tooltip label="On the right" open position="right"><Button color="gray">Open</Button></Tooltip>
 			<Tooltip label={details} position="bottom"><Button color="gray">Two lines</Button></Tooltip>
 			<Tooltip disabled label="Never"><Button color="gray">Disabled</Button></Tooltip>
+			<Tooltip allowPointerEvents label={link} position="right"><Button color="gray">With a link</Button></Tooltip>
 		</Group>
 	</Example>
 
@@ -82,6 +83,8 @@
 		</div>
 	</Example>
 </Section>
+
+{#snippet link()}<a href="#by-ada">All by Ada</a>{/snippet}
 
 {#snippet details()}
 	<Text size="sm" style="color: inherit">17 December</Text>

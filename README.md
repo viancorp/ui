@@ -8,7 +8,7 @@ Svelte 5 component library.
 npm install @viancorp/ui
 ```
 
-Requires Svelte 5.29 or later.
+Requires Svelte 5.56 or later.
 
 ## Setup
 
@@ -60,7 +60,7 @@ Import the theme and add `Modals`, `Notifications` and `Press` to the root layou
 | [BottomMenu](packages/ui/docs/BottomMenu.md) | Navigation bar for phones. |
 | [Box](packages/ui/docs/Box.md) | `<div>` with spacing and width props. |
 | [Card](packages/ui/docs/Card.md) | Container with background, title and sections. |
-| [Center](packages/ui/docs/Center.md) | Centres its content horizontally. |
+| [Center](packages/ui/docs/Center.md) | Centres its content horizontally and vertically. |
 | [Container](packages/ui/docs/Container.md) | Centred container with a maximum width. |
 | [Divider](packages/ui/docs/Divider.md) | Horizontal line. |
 | [Grid](packages/ui/docs/Grid.md) | Grid with columns of different widths. |
@@ -116,7 +116,7 @@ Import the theme and add `Modals`, `Notifications` and `Press` to the root layou
 | [EditableText](packages/ui/docs/EditableText.md) | Text that opens a prompt on click. |
 | [Facts](packages/ui/docs/Facts.md) | List of labels and values. |
 | [Figure](packages/ui/docs/Figure.md) | Large number with label. |
-| [Image](packages/ui/docs/Image.md) | Image with fixed aspect ratio. |
+| [Image](packages/ui/docs/Image.md) | Image with optional aspect ratio. |
 | [List](packages/ui/docs/List.md) | List with dividers. |
 | [OrderedList](packages/ui/docs/OrderedList.md) | List that the user can reorder. |
 | [PageSelector](packages/ui/docs/PageSelector.md) | Pagination. |

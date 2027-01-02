@@ -1,6 +1,6 @@
 {
 	"name": "@viancorp/ui",
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"description": "Svelte 5 component library",
 	"license": "UNLICENSED",
 	"repository": {
@@ -47,7 +47,7 @@
 		"prepack": "svelte-package && publint"
 	},
 	"peerDependencies": {
-		"svelte": "^5.29.0"
+		"svelte": "^5.56.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "~1.63.0",

@@ -21,9 +21,9 @@ Vertical layout.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Gap. |
+| `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Gap. With `fits`: `--ui-gap`. |
 | `align` | `string` | `'stretch'` | Horizontal alignment, as `align-items`. |
-| `justify` | `string` | `'center'` | Vertical alignment, as `justify-content`. |
+| `justify` | `string` | `'center'` | Vertical alignment, as `justify-content`. With `fits`: `flex-start`. |
 | `fits` | `boolean` | `false` | Takes the height of the page or window. |
 
 | Snippet | Type | Description |

@@ -62,7 +62,7 @@ save().then(() => success('Saved')).catch(error);
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | **required** | Button text. |
-| `onclick` | `() => void` | **required** | Called on click. Closes the notification. |
+| `onclick` | `() => void` | **required** | Called on click. Closes a notification of `notifications`. |
 
 <!-- end -->
 

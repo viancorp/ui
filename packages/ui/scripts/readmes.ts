@@ -172,7 +172,10 @@ function typesOf(type: ts.TypeNode, constraints: Map<string, string>): string[] 
 		.replace(/\bChoice<[^>]*>/g, 'Choice')
 		.replace(/\breadonly (\w+\[\])/g, '$1');
 
-	for (const [name, constraint] of constraints) text = text.replace(new RegExp(`\\b${name}\\b`, 'g'), constraint);
+	// An array of a union needs brackets.
+	for (const [name, constraint] of constraints) {
+		text = text.replace(new RegExp(`\\b${name}\\b(\\[\\])?`, 'g'), (_, list = '') => list && constraint.includes('|') ? `(${constraint})${list}` : constraint + list);
+	}
 
 	// A constraint can be a union.
 	return /^[\w ]+( \| [\w ]+)+$/.test(text) ? text.split(' | ') : [text];

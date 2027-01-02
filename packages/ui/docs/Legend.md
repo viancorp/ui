@@ -21,7 +21,7 @@ Legend for colours and symbols.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Gap between items. |
+| `spacing` | [`Length`](shared.md#size-and-length) | `'md'` | Horizontal gap between items. |
 
 | Snippet | Type | Description |
 | --- | --- | --- |

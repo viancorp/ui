@@ -8,7 +8,7 @@
 	import type {Color, Length, SpacingProps} from '../style.js';
 
 	export interface ListCardProps extends HTMLButtonAttributes, Omit<SpacingProps, 'p'> {
-		/** Padding. */
+		/** Padding. With `start`: `3px 10px`. */
 		p?: Length;
 		/** Content at the left end. Renders a low card. */
 		start?: Snippet;

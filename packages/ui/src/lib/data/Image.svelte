@@ -47,6 +47,7 @@
 
 <style>
 	.image {
+		box-sizing: border-box;
 		display: block;
 		object-fit: cover;
 	}

@@ -8,7 +8,7 @@
 		size?: Size | number;
 		/** Colour. */
 		color?: Color;
-		/** Centred on the page. */
+		/** Centred horizontally, `--ui-empty-top` from the top. */
 		centered?: boolean;
 	}
 </script>

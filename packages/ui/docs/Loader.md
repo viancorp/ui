@@ -20,7 +20,7 @@ Spinner.
 | --- | --- | --- | --- |
 | `size` | [`Size`](shared.md#size-and-length) \| `number` | `'md'` | Size or pixels. |
 | `color` | [`Color`](shared.md#color) | `'accent'` | Colour. |
-| `centered` | `boolean` | `false` | Centred on the page. |
+| `centered` | `boolean` | `false` | Centred horizontally, `--ui-empty-top` from the top. |
 
 Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<svg>`.
 

@@ -22,6 +22,7 @@
 
 <style>
 	.code {
+		box-sizing: border-box;
 		padding: 2px 10px;
 		border-radius: var(--ui-radius-sm);
 		background-color: var(--tint);

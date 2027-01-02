@@ -19,6 +19,7 @@
 
 <style>
 	.timeline {
+		box-sizing: border-box;
 		margin: 0;
 		padding: 0 0 0 12px;
 		list-style: none;

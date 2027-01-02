@@ -21,7 +21,7 @@ Multiple selection as chips.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | [`Choice`](shared.md#choice)`[]` | **required** | Options. |
-| `value` | `string \| number[]` \| `null` | | Selected values. Bindable. |
+| `value` | `(string \| number)[]` \| `null` | | Selected values. Bindable. |
 | `color` | [`Color`](shared.md#color) | `'accent'` | Colour of selected chips. |
 | `label` | `string` | | Label. |
 | `size` | [`Size`](shared.md#size-and-length) | `'sm'` | Size. |
@@ -30,7 +30,7 @@ Multiple selection as chips.
 
 | Event | Type | Description |
 | --- | --- | --- |
-| `onchange` | `(value: string \| number[]) => void` | Called with all selected values. |
+| `onchange` | `(value: (string \| number)[]) => void` | Called with all selected values. |
 
 Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<div>`.
 

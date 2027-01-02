@@ -6,7 +6,7 @@ Table with sticky header.
 
 ```svelte
 <script lang="ts">
-	import {Table} from '@viancorp/ui';
+	import {Button, Table} from '@viancorp/ui';
 
 	const albums = [{id: 1, title: 'Blue Train', price: 28}, {id: 2, title: 'Time Out', price: 24}];
 </script>
@@ -17,7 +17,7 @@ Table with sticky header.
 	</thead>
 	<tbody>
 		{#each albums as {id, title, price} (id)}
-			<tr data-opens onclick={() => console.log(id)}><td data-strong>{title}</td><td data-number>{price}</td></tr>
+			<tr data-opens onclick={() => console.log(id)}><td data-strong><Button variant="text">{title}</Button></td><td data-number>{price}</td></tr>
 		{:else}
 			<tr><td colspan={2} data-empty>No albums</td></tr>
 		{/each}
@@ -52,7 +52,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<ta
 | `<tr data-strong>`, `<td data-strong>` | Strong text colour |
 | `<tr data-faded>`, `<td data-faded>` | Dimmed text colour |
 | `<tr data-chosen>` | Selected row |
-| `<tr data-moved>` | Row moved last, see [RowPlace](RowPlace.md) |
+| `<tr data-moved={order.isMoved(key)}>` | Row moved last, see [RowPlace](RowPlace.md) |
 | `<tr data-fields>` | Editable row, see [Editable rows](#editable-rows) |
 | `<th data-stays>`, `<td data-stays>` | Sticky column |
 | `<th data-stays="tick">`, `<td data-stays="tick">` | Sticky first column with a checkbox |
@@ -88,7 +88,7 @@ Wide tables: wrap them in a `Scrollable sideways`.
 
 ## Editable rows
 
-Fields in an element with `data-fields` look like text until hovered or focused. Enter saves, Escape cancels. Use `aria-label` instead of `label`.
+Fields in an element with `data-fields` look like text until hovered or focused. In `RowText` and `NumberInput`, Enter saves and Escape cancels. Use `aria-label` instead of `label`.
 
 ```svelte
 <tr data-fields>

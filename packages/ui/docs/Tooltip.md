@@ -38,7 +38,7 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<di
 
 ## Notes
 
-- Not available on touch screens.
+- On touch screens only while touched.
 
 ---
 

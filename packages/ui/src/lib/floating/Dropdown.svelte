@@ -161,6 +161,7 @@
 <style>
 	/* As wide as its button, also in a Stack */
 	.dropdown {
+		box-sizing: border-box;
 		display: inline-block;
 		width: fit-content;
 	}

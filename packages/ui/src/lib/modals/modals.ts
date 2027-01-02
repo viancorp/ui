@@ -18,9 +18,9 @@ export type ModalSize = Size | 'full' | 'auto' | number;
 export interface ModalOptions {
 	/** Accessible name. Not visible. */
 	title?: string;
-	/** Width: size or pixels. `auto`: width of the content. `full`: full screen. */
+	/** Width: size or pixels. `auto`: width of the content. `full`: full screen. Ignored on phones except `full`. */
 	size?: ModalSize;
-	/** Vertically centred. */
+	/** Vertically centred. Not on phones. */
 	centered?: boolean;
 	/** Close button. `above`: in its own row. */
 	withCloseButton?: boolean | 'above';
@@ -78,7 +78,7 @@ export interface ConfirmOptions {
 interface QuestionOptions {
 	/** Text below the title. */
 	message?: string;
-	/** Label of the field. */
+	/** Label of the field. Accessible name on phones. */
 	label?: string;
 	/** Text of the confirm button. */
 	confirmText?: string;

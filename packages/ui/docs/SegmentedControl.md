@@ -34,6 +34,10 @@ Also: [spacing and width props](shared.md#spacing-and-width), attributes of `<di
 
 <!-- end -->
 
+## Notes
+
+- `p` has no effect.
+
 ---
 
 [All components](../README.md#components)
