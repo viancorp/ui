@@ -112,23 +112,25 @@
 	</Example>
 
 	<Example name="Table: sorted by its titles">
-		<Table columns={['auto', 200, 160, 120]}>
-			<thead>
-				<tr>
-					<Table.Title bind:value={countSort.value} column="code">Code</Table.Title>
-					<Table.Title bind:value={countSort.value} column="size" label="Size">
-						{#snippet end()}<NativeSelect aria-label="Size shown" bind:value={countedSize} items={[{value: '', label: 'All sizes'}, 'S', 'M', 'L']}/>{/snippet}
-					</Table.Title>
-					<Table.Title bind:value={countSort.value} column="count" data-number>Counted</Table.Title>
-					<th></th>
-				</tr>
-			</thead>
-			<tbody>
-				{#each countSort.rows as row (row.code)}
-					<tr><td>{row.code}</td><td>{row.size}</td><td data-number>{row.count ?? '–'}</td><td><Button compact ml="auto" onclick={() => row.count = (row.count ?? 0) + 1} variant="subtle">Count</Button></td></tr>
-				{/each}
-			</tbody>
-		</Table>
+		<Scrollable height={230} sideways>
+			<Table columns={[{atLeast: 100}, 200, 160, 120]}>
+				<thead>
+					<tr>
+						<Table.Title bind:value={countSort.value} column="code">Code</Table.Title>
+						<Table.Title bind:value={countSort.value} column="size" label="Size">
+							{#snippet end()}<NativeSelect aria-label="Size shown" bind:value={countedSize} items={[{value: '', label: 'All sizes'}, 'S', 'M', 'L']}/>{/snippet}
+						</Table.Title>
+						<Table.Title bind:value={countSort.value} column="count" data-number>Counted</Table.Title>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each countSort.rows as row (row.code)}
+						<tr><td>{row.code}</td><td>{row.size}</td><td data-number>{row.count ?? '–'}</td><td><Button compact ml="auto" onclick={() => row.count = (row.count ?? 0) + 1} variant="subtle">Count</Button></td></tr>
+					{/each}
+				</tbody>
+			</Table>
+		</Scrollable>
 	</Example>
 
 	<Example name="Table: strong, faded and chosen rows">

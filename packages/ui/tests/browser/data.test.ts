@@ -540,8 +540,8 @@ test('a click on a title sorts the rows, and nothing moves while they change', a
 	const before = [await widths(), (await title.boundingBox())!.height];
 	expect(await codes()).toEqual(['A10', 'A2', 'B1', 'A1']);
 
-	// Anywhere in the cell
-	await title.click({position: {x: 4, y: 4}});
+	// Also in the padding of the cell
+	await title.click({position: {x: 4, y: before[1] as number - 4}});
 	await expect(title).toHaveAttribute('aria-sort', 'ascending');
 	expect(await codes()).toEqual(['A2', 'B1', 'A10', 'A1']);
 	expect([await widths(), (await title.boundingBox())!.height]).toEqual(before);

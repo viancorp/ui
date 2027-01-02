@@ -25,20 +25,28 @@
 
 	const direction = $derived(value?.column === column ? value.direction : undefined);
 
+	/** The sign is at the left then: the word ends where the numbers below it end. */
+	const isNumber = $derived(![undefined, null, false].includes(rest['data-number' as keyof typeof rest] as undefined));
+
 	function sort() {
 		value = nextSort(value, column);
 		onchange?.(value);
 	}
 </script>
 
+{#snippet sign()}
+	<svg class={['sign', direction]} width="10" height="14" viewBox="0 0 10 14" aria-hidden="true">
+		<path class="up" d="M2 5l3-3.5l3 3.5z"/>
+		<path class="down" d="M2 9l3 3.5l3-3.5z"/>
+	</svg>
+{/snippet}
+
+<!-- No line breaks at a word joiner: the sign stays with the word. -->
+{#snippet place()}<span class="place" aria-hidden="true">&#8288;{@render sign()}</span>{/snippet}
+
 {#snippet button()}
 	<button type="button" aria-label={label} class={['sort', {fills: !end}]} onclick={sort}>
-		{#if children}<span class="words">{@render children()}</span>{/if}
-
-		<svg class={['sign', direction]} width="10" height="14" viewBox="7 3 10 18" fill="none" aria-hidden="true">
-			<path class="up" d="m8 9l4-4l4 4"/>
-			<path class="down" d="m8 15l4 4l4-4"/>
-		</svg>
+		{#if children}<span class="words">{#if isNumber}{@render place()}{/if}{@render children()}{#if !isNumber}{@render place()}{/if}</span>{:else}{@render sign()}{/if}
 	</button>
 {/snippet}
 
@@ -65,58 +73,71 @@
 		justify-content: flex-end;
 	}
 
+	/* It covers the padding of the cell. */
 	.sort {
 		-webkit-appearance: none;
 		appearance: none;
 		-webkit-tap-highlight-color: transparent;
-		position: relative;
-		display: flex;
+		box-sizing: border-box;
 		flex: none;
-		align-items: center;
-		gap: 6px;
-		max-width: 100%;
-		padding: 0;
+		display: block;
+		max-width: calc(100% + 16px);
+		margin: -8px;
+		padding: 8px;
 		border: 0;
-		border-radius: var(--ui-radius-xs);
+		border-radius: var(--ui-radius-sm);
 		background: none;
 		color: inherit;
 		cursor: pointer;
 		font: inherit;
+		line-height: inherit;
+		overflow-wrap: inherit;
 		text-align: inherit;
 		touch-action: manipulation;
 		-webkit-user-select: none;
 		user-select: none;
+		white-space: inherit;
 	}
 
-	/* The whole cell sorts, with its padding. */
 	.fills {
-		width: 100%;
+		width: calc(100% + 16px);
 	}
 
-	.sort::after {
-		content: '';
-		position: absolute;
-		top: -8px;
-		right: -8px;
-		bottom: -8px;
-		left: -8px;
-	}
-
-	/* The word ends where the numbers below it end. */
-	.title[data-number] .sort {
-		flex-direction: row-reverse;
-	}
-
+	/* The sign is beside the last word, also on a second line. It takes 6px, and lies over the padding of the cell with the rest. */
 	.words {
-		min-width: 0;
+		padding-right: 6px;
+	}
+
+	.title[data-number] .words {
+		padding-right: 0;
+		padding-left: 6px;
+	}
+
+	.line .words {
+		padding-right: 8px;
 	}
 
 	.sign {
-		flex: none;
+		display: block;
+		fill: currentColor;
 		stroke: currentColor;
-		stroke-linecap: round;
 		stroke-linejoin: round;
-		stroke-width: 2.5;
+	}
+
+	.place {
+		position: relative;
+	}
+
+	.place .sign {
+		position: absolute;
+		top: 50%;
+		left: 4px;
+		margin-top: -7px;
+	}
+
+	.title[data-number] .place .sign {
+		right: 4px;
+		left: auto;
 	}
 
 	.sign path {
@@ -125,13 +146,14 @@
 
 	.ascending .up,
 	.descending .down {
-		opacity: 1;
+		fill: var(--ui-accent-line);
 		stroke: var(--ui-accent-line);
+		opacity: 1;
 	}
 
 	.sort:focus-visible {
 		outline: 2px solid var(--ui-focus);
-		outline-offset: 2px;
+		outline-offset: -2px;
 	}
 
 	@media (hover: hover) {
@@ -139,8 +161,8 @@
 			color: var(--ui-text-strong);
 		}
 
-		.sort:hover path {
-			opacity: 1;
+		.sort:hover .sign:not(.ascending, .descending) path {
+			opacity: .8;
 		}
 	}
 </style>
